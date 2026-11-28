@@ -8,6 +8,30 @@ let cart = [];
 
 const fmtBRL = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
+const offerDeadline = new Date(2026, 11, 4, 0, 0, 0);
+
+const fitnessPromoPrices = {
+  115: 50.92,
+  116: 50.92,
+  117: 50.92,
+  118: 118.92,
+  119: 118.92,
+  120: 84.92,
+  121: 84.92,
+  122: 84.92
+};
+
+let campaignActive = Date.now() < offerDeadline.getTime();
+
+function applyCampaignPricing(products, active) {
+  products.forEach(item => {
+    if (item.flag !== "Moda Fitness") return;
+    item.pixPrice = active
+      ? fitnessPromoPrices[item.id]
+      : item.oldPrice;
+  });
+}
+
 function setSize(id, size) {
   chosenSizes[id] = size;
   renderAll();
@@ -37,14 +61,18 @@ document.addEventListener("keydown", (event) => {
 
 function cardHTML(item) {
   const size = chosenSizes[item.id] || "M";
-  const off = Math.round(((item.oldPrice - item.pixPrice) / item.oldPrice) * 100);
-  const inst = Math.round(item.pixPrice * 100 / 3) / 100;
+  const isFitness = item.flag === "Moda Fitness";
+  const pixPrice = isFitness && !campaignActive ? item.oldPrice : item.pixPrice;
+  const off = isFitness && !campaignActive
+    ? 0
+    : Math.round(((item.oldPrice - item.pixPrice) / item.oldPrice) * 100);
+  const inst = Math.round(pixPrice * 100 / 3) / 100;
 
   return `
     <article class="product-card">
       <div class="product-badges">
         <span class="badge-flag">${item.flag}</span>
-        <span class="badge-discount">-${off}%</span>
+        ${off > 0 ? `<span class="badge-discount">-${off}%</span>` : ""}
       </div>
       <div class="product-media">
         <button class="product-zoom-button" type="button"
@@ -61,8 +89,8 @@ function cardHTML(item) {
       </div>
       <div class="product-body">
         <h3 class="product-name">${item.name}</h3>
-        <div class="price-compare">De ${fmtBRL(item.oldPrice)}</div>
-        <div class="price-pix">${fmtBRL(item.pixPrice)} <span>no Pix</span></div>
+        ${isFitness && !campaignActive ? "" : `<div class="price-compare">De ${fmtBRL(item.oldPrice)}</div>`}
+        <div class="price-pix">${fmtBRL(pixPrice)} <span>no Pix</span></div>
         <div class="price-installment">ou 3x de ${fmtBRL(inst)} sem juros</div>
         <div class="size-row">
           ${["P", "M", "G", "GG"].map(s => `
@@ -171,9 +199,22 @@ document.getElementById("searchInput").addEventListener("input", (e) => {
   renderAll();
 });
 
-const offerDeadline = new Date(2026, 11, 3, 23, 59, 0);
-
 function updateOfferTimer() {
+  const activeNow = Date.now() < offerDeadline.getTime();
+
+  if (activeNow !== campaignActive) {
+    campaignActive = activeNow;
+    applyCampaignPricing(CATALOG, campaignActive);
+
+    cart.forEach(cartItem => {
+      const current = CATALOG.find(item => item.id === cartItem.id);
+      if (current) cartItem.pixPrice = current.pixPrice;
+    });
+
+    renderAll();
+    syncCart();
+  }
+
   const timer = document.getElementById("offerTimer");
   if (!timer) return;
 
@@ -198,6 +239,8 @@ setInterval(updateOfferTimer, 1000);
 fetch("js/catalog-generated.json")
   .then(r => r.json())
   .then(data => {
+    campaignActive = Date.now() < offerDeadline.getTime();
+    applyCampaignPricing(data, campaignActive);
     CATALOG = data;
     renderAll();
     syncCart();
