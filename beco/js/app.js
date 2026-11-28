@@ -38,7 +38,7 @@ document.addEventListener("keydown", (event) => {
 function cardHTML(item) {
   const size = chosenSizes[item.id] || "M";
   const off = Math.round(((item.oldPrice - item.pixPrice) / item.oldPrice) * 100);
-  const inst = (item.pixPrice * 1.06) / 6;
+  const inst = Math.round(item.pixPrice * 100 / 3) / 100;
 
   return `
     <article class="product-card">
@@ -63,7 +63,7 @@ function cardHTML(item) {
         <h3 class="product-name">${item.name}</h3>
         <div class="price-compare">De ${fmtBRL(item.oldPrice)}</div>
         <div class="price-pix">${fmtBRL(item.pixPrice)} <span>no Pix</span></div>
-        <div class="price-installment">ou 6x de ${fmtBRL(inst)}</div>
+        <div class="price-installment">ou 3x de ${fmtBRL(inst)} sem juros</div>
         <div class="size-row">
           ${["P", "M", "G", "GG"].map(s => `
             <button type="button" class="size-chip ${size === s ? "active" : ""}" onclick="setSize(${item.id}, '${s}')">${s}</button>

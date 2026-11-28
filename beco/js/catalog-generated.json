@@ -130,8 +130,8 @@
     "section": "lancamentos",
     "flag": "Moda Fitness",
     "name": "Calça Jogger Preta com Zíper",
-    "oldPrice": 90.0,
-    "pixPrice": 90.0,
+    "oldPrice": 59.9,
+    "pixPrice": 50.92,
     "img": "assets/fitness/Calça Jogger Preta com Zíper.png",
     "sizes": [
       "P",
@@ -146,8 +146,8 @@
     "section": "lancamentos",
     "flag": "Moda Fitness",
     "name": "Calça Jogger Verde Militar",
-    "oldPrice": 90.0,
-    "pixPrice": 90.0,
+    "oldPrice": 59.9,
+    "pixPrice": 50.92,
     "img": "assets/fitness/Calça jogger verde militar com etiqueta.png",
     "sizes": [
       "P",
@@ -162,8 +162,8 @@
     "section": "lancamentos",
     "flag": "Moda Fitness",
     "name": "Camiseta Fitness Rosa",
-    "oldPrice": 60.0,
-    "pixPrice": 60.0,
+    "oldPrice": 59.9,
+    "pixPrice": 50.92,
     "img": "assets/fitness/Camiseta Rosa em Estúdio Neon.png",
     "sizes": [
       "M"
@@ -174,8 +174,8 @@
     "section": "lancamentos",
     "flag": "Moda Fitness",
     "name": "Conjunto Feminino Calça Azul-Marinho",
-    "oldPrice": 140.0,
-    "pixPrice": 140.0,
+    "oldPrice": 139.9,
+    "pixPrice": 118.92,
     "img": "assets/fitness/Conjunto Esportivo Marinho em Neon Verde.png",
     "sizes": [
       "G"
@@ -186,8 +186,8 @@
     "section": "lancamentos",
     "flag": "Moda Fitness",
     "name": "Conjunto Feminino Calça Vinho",
-    "oldPrice": 140.0,
-    "pixPrice": 140.0,
+    "oldPrice": 139.9,
+    "pixPrice": 118.92,
     "img": "assets/fitness/Conjunto Fitness Bordô em Estúdio.png",
     "sizes": [
       "M"
@@ -198,8 +198,8 @@
     "section": "lancamentos",
     "flag": "Moda Fitness",
     "name": "Conjunto Feminino Short Rosa",
-    "oldPrice": 99.0,
-    "pixPrice": 99.0,
+    "oldPrice": 99.9,
+    "pixPrice": 84.92,
     "img": "assets/fitness/Conjunto esportivo rosa pastel em estúdio.png",
     "sizes": [
       "M"
@@ -210,8 +210,8 @@
     "section": "lancamentos",
     "flag": "Moda Fitness",
     "name": "Conjunto Feminino Short Azul",
-    "oldPrice": 99.0,
-    "pixPrice": 99.0,
+    "oldPrice": 99.9,
+    "pixPrice": 84.92,
     "img": "assets/fitness/Conjunto Esportivo Azul em Neon Verde.png",
     "sizes": [
       "M"
@@ -222,8 +222,8 @@
     "section": "lancamentos",
     "flag": "Moda Fitness",
     "name": "Conjunto Feminino Short Verde",
-    "oldPrice": 99.0,
-    "pixPrice": 99.0,
+    "oldPrice": 99.9,
+    "pixPrice": 84.92,
     "img": "assets/fitness/Conjunto Fitness Verde-Água em Destaque.png",
     "sizes": [
       "P"
