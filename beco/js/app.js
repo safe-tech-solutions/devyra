@@ -59,6 +59,16 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") closeImageZoom();
 });
 
+function getPaymentLink(item) {
+  if (item.flag === "Jogador") return "https://mpago.li/27VbnKC";
+  if (item.flag === "Torcedor") return "https://mpago.li/1ppd6yX";
+  if (item.name.startsWith("Calça Jogger")) return "https://mpago.la/2YPPRiP";
+  if (item.name.startsWith("Conjunto Feminino Calça")) return "https://mpago.la/1HqtwV7";
+  if (item.name.startsWith("Conjunto Feminino Short")) return "https://mpago.la/2PPKwRn";
+  if (item.name.startsWith("Camiseta Fitness")) return "https://mpago.la/1aipAP4";
+  return "";
+}
+
 function cardHTML(item) {
   const size = chosenSizes[item.id] || "M";
   const isFitness = item.flag === "Moda Fitness";
@@ -89,8 +99,8 @@ function cardHTML(item) {
       </div>
       <div class="product-body">
         <h3 class="product-name">${item.name}</h3>
-        ${isFitness && !campaignActive ? "" : `<div class="price-compare">De ${fmtBRL(item.oldPrice)}</div>`}
-        <div class="price-pix">${fmtBRL(pixPrice)} <span>no Pix</span></div>
+        ${item.oldPrice > pixPrice ? `<div class="price-compare">De ${fmtBRL(item.oldPrice)}</div>` : ""}
+        <div class="price-pix">${fmtBRL(pixPrice)}</div>
         <div class="price-installment">ou 3x de ${fmtBRL(inst)} sem juros</div>
         <div class="size-row">
           ${["P", "M", "G", "GG"].map(s => `
@@ -98,6 +108,7 @@ function cardHTML(item) {
           `).join("")}
         </div>
         <button type="button" class="btn-add" onclick="addItem(${item.id})">Adicionar ao Carrinho</button>
+        ${getPaymentLink(item) ? `<a class="btn-payment" href="${getPaymentLink(item)}" target="_blank" rel="noopener noreferrer">Comprar agora</a><small class="payment-note">Após o pagamento, informe o tamanho pelo WhatsApp.</small>` : ""}
       </div>
     </article>
   `;

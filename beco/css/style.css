@@ -449,6 +449,36 @@ body {
   color: var(--beco-black);
 }
 
+.btn-payment {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  border: 1px solid var(--beco-gold);
+  border-radius: 7px;
+  background: var(--beco-gold);
+  color: var(--beco-black);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: 0.2s;
+}
+
+.btn-payment:hover {
+  background: var(--beco-black);
+  color: var(--beco-gold);
+}
+
+.payment-note {
+  display: block;
+  margin-top: 6px;
+  color: #777;
+  font-size: 0.7rem;
+  text-align: center;
+}
+
 /* Carrinho Lateral */
 .cart-backdrop {
   position: fixed;
